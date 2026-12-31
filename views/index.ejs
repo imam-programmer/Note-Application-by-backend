@@ -28,7 +28,7 @@
         <!-- Form Card -->
         <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-9 shadow-2xl">
 
-            <form action="/create" method="POST" class="space-y-6">
+            <form action="/create" method="post" class="space-y-6">
 
                 <!-- Title -->
                 <div>
@@ -76,46 +76,31 @@
 
 <!-- My Notes Section -->
 
-    <div class="flex items-center justify-between mb-6">
-        <div>
-            <h2 class="text-2xl font-bold text-white">
-                My <span class="text-cyan-400">Notes</span>
-            </h2>
-            <p class="text-slate-500 text-sm mt-1">
-                All your saved thoughts in one place.
-            </p>
-        </div>
-
-        <span class="bg-cyan-400/10 text-cyan-400 px-4 py-2 rounded-full text-sm font-semibold">
-           Notes
-        </span>
-    </div> 
 
     <!-- Notes Grid -->
-     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-2">
 
         <% if(files.length>0){%>
-            <div class="bg-slate-900 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
-    
-                <h3 class="text-lg font-bold text-white mb-3 break-words">
-               
-                </h3>
-    
-                <p class="text-slate-400 text-sm leading-7 break-words whitespace-pre-wrap">
-                 
-                </p>
-    
-                <div class="border-t border-slate-800 mt-5 pt-4 flex items-center justify-between">
-                    <span class="text-xs text-slate-500">
-                        📝 Saved Note
-                    </span>
-    
-                    <span class="text-cyan-400 text-xs font-semibold">
-                        My Note
-                    </span>
+            <% files.forEach(function (val){ %>
+                <div class="bg-slate-900 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+        
+                    <h3 class="text-lg font-bold text-white mb-3 break-words">
+                   <%=val%>
+                    </h3>
+                    <div class="border-t border-slate-800 mt-5 pt-4 flex items-center justify-between">
+                        <span class="text-xs text-slate-500">
+                            📝 Saved Note
+                        </span>
+        
+                        <a href="./files/<%= val%>" class=`text-cyan-400 text-xs font-semibold`>
+                            My Note
+                        </a>
+                       
+                    </div>
+        
                 </div>
-    
-            </div>
+
+         <%   }) %>
 
      <%   }else{ %>
 
