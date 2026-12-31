@@ -1,0 +1,51 @@
+
+# Dependencies
+node_modules/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Runtime Data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# File System Data (User Notes)
+data/
+uploads/
+storage/
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build & Cache
+dist/
+build/
+.cache/
+.tmp/
+temp/
+
+# Coverage
+coverage/
+
+# Debug
+.npm
+.eslintcache
